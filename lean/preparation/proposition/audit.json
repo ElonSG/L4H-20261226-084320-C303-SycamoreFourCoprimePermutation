@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first possible positive entry is one and it is realized.",
+      "clause": "positive",
+      "conclusion": "No candidate sequence can use zero to satisfy later coprimality requirements.",
+      "definitions": "The Lean codomain is the natural numbers with a separate positive restriction.",
+      "dependencies": "This is the positivity required by the definition in the fixed entry.",
+      "hypotheses": "Zero is expressly excluded by the validity clause.",
+      "nonvacuity": "The verified companion construction uses one at the initial index.",
+      "quantifiers": "Every entry of any admissible sequence must be positive.",
+      "scope_and_credit": "The original positive domain is unchanged by the zero based index convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is a four-term window beginning at index zero.",
+      "clause": "infinite",
+      "conclusion": "Every finite window is part of this one infinite sequence.",
+      "definitions": "A total function on natural indices models an infinite sequence.",
+      "dependencies": "Totality is independent of the proof that one sequence is least.",
+      "hypotheses": "All of the validity predicates apply to the same total function.",
+      "nonvacuity": "The cited construction realizes such a function and establishes validity.",
+      "quantifiers": "The sequence has an entry for every natural-number index.",
+      "scope_and_credit": "The stated domain is infinite in both source languages and in Lean.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The initial four distinct values satisfy this constraint.",
+      "clause": "distinct",
+      "conclusion": "A covering valid sequence hits every positive value exactly once.",
+      "definitions": "The same positive value at two positions would violate injectivity.",
+      "dependencies": "The companion definition has the same conjunct in a different order.",
+      "hypotheses": "Distinctness is enforced globally, including positions in different windows.",
+      "nonvacuity": "The condition allows the absence of values before the coverage clause is added.",
+      "quantifiers": "Injectivity compares all pairs of indices in the sequence.",
+      "scope_and_credit": "The source explicitly requires an infinite sequence of distinct integers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first two windows overlap at the entries two, four and six.",
+      "clause": "four",
+      "conclusion": "The condition therefore applies to overlapping windows as well.",
+      "definitions": "A window consists exactly of four consecutive entries from that index.",
+      "dependencies": "The indexing translation adds one to go from a Lean index to an OEIS position.",
+      "hypotheses": "The four offsets go from zero through three and all are admissible indices.",
+      "nonvacuity": "In the second window the role of the distinguished entry shifts to five.",
+      "quantifiers": "The starting index ranges over every natural number.",
+      "scope_and_credit": "The entry's run of four refers to every consecutive run.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Two entries cannot each be distinguished because their adjacency patterns conflict.",
+      "clause": "one",
+      "conclusion": "Those conditions force uniqueness of the distinguished entry within its window.",
+      "definitions": "A selected entry must pass the coprimality condition with each other entry.",
+      "dependencies": "The uniqueness follows from the remaining-pair condition and does not need a separate axiom.",
+      "hypotheses": "The three remaining positions must also be pairwise noncoprime.",
+      "nonvacuity": "The first window demonstrates the condition with one distinguished entry.",
+      "quantifiers": "For each window at least one of the four offsets is selected.",
+      "scope_and_credit": "This is the selected term described in the definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In the window beginning at position ninety eight, ninety one passes all three tests.",
+      "clause": "incident",
+      "conclusion": "There are three coprime incident pairs linking the selected term to the rest.",
+      "definitions": "Coprimality means greatest common divisor equal to one for natural values.",
+      "dependencies": "The pinned companion definition uses exactly the same natural coprimality predicate.",
+      "hypotheses": "The test involves different indices in the same four-term window.",
+      "nonvacuity": "Coprimality does not require the selected entry to be a prime or a prime power.",
+      "quantifiers": "Each offset other than the distinguished one is checked.",
+      "scope_and_credit": "The pair condition, rather than primality, is part of Sycamore's main definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In the initial window the remaining even terms share divisor two in each pair.",
+      "clause": "remaining",
+      "conclusion": "All three of the remaining unordered pairs share a nontrivial divisor.",
+      "definitions": "The remaining entries are required to be noncoprime in pairs.",
+      "dependencies": "The same condition is present in the proposed and companion Lean definitions.",
+      "hypotheses": "Positivity makes noncoprimality equivalent to having greatest common divisor above one.",
+      "nonvacuity": "Pairwise noncoprimality need not come from a single prime common to all three.",
+      "quantifiers": "Every pair of unequal offsets outside the distinguished one is tested.",
+      "scope_and_credit": "The source's three terms are constrained pairwise, without an extra common-prime premise.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the first values already differ then there are no earlier indices to compare.",
+      "clause": "first",
+      "conclusion": "The chosen sequence has a smaller value at the first difference.",
+      "definitions": "The least differing index is represented by agreement at all earlier indices.",
+      "dependencies": "Uniqueness of the least sequence follows from the first difference comparison.",
+      "hypotheses": "Comparison is conditioned on the competitor being valid and distinct as a function.",
+      "nonvacuity": "The companion least construction ensures the defining comparison can be realized.",
+      "quantifiers": "The comparison is against every different valid infinite sequence.",
+      "scope_and_credit": "This captures the lexicographically earliest sequence from the entry name.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Valid permutation extensions of finite prefixes need not be this witness.",
+      "clause": "exists",
+      "conclusion": "The witness must satisfy the least predicate and contain all positive numbers.",
+      "definitions": "The same function is shared between minimality and coverage.",
+      "dependencies": "Existence can be discharged from the earlier proof while the covering property remains open.",
+      "hypotheses": "There is no vacuous implication from a hypothetical least sequence.",
+      "nonvacuity": "The pinned first reduction proves existence and uniqueness independently of coverage.",
+      "quantifiers": "There exists a single valid lexicographically least sequence for the whole assertion.",
+      "scope_and_credit": "The proposed question credits that existing existence result and preserves the outstanding conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A term absent from ten thousand rows can still occur later.",
+      "clause": "covers",
+      "conclusion": "The same sequence covers the full positive domain without repetition.",
+      "definitions": "This is surjectivity onto the positive integers together with the already proven injective validity condition.",
+      "dependencies": "The cited conditional reductions require additional open assumptions for coverage.",
+      "hypotheses": "Zero is outside the required range, while the witness sequence is the least one.",
+      "nonvacuity": "The attached finite computations cannot establish the unrestricted quantifier.",
+      "quantifiers": "Every positive integer is required to occur at some natural index.",
+      "scope_and_credit": "This is Sycamore's permutation conjecture rather than the separate prime-power question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "feda36cc19dfc5ae78d69257ca8164c9af69e1e0bbf5eac4b0146c3815c56650",
+  "repository": "lean4human/L4H-20261226-084320-C303-SycamoreFourCoprimePermutation",
+  "reviewer_operation": "site-review-ZFHGMF4zJjXUkqaaYXhIBiWd5pkZY_3GhhYrp-AdRxE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The audit checks the total positive sequence with distinct entries, each of the six pair relations in every four-term window, the first-difference comparison over all valid infinite sequences, and the existential witness whose entries cover all positive integers. Lean confirms equivalence with the pinned independent statement. The existing proof of least-sequence existence does not settle its coverage.",
+  "source_digest": "83789df4df86ec8fab7c1538d4e46cae3cc92765db98ea3ceaf9c70262a6945f",
+  "target_id": "proposition"
+}

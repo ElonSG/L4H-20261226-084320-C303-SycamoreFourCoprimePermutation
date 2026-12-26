@@ -1,0 +1,129 @@
+{
+  "clauses": [
+    {
+      "excerpt": "positive integers",
+      "id": "positive",
+      "lean_fragment": "∀ n : ℕ, 0 < a n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "infinite sequence",
+      "id": "infinite",
+      "lean_fragment": "a : ℕ → ℕ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "distinct",
+      "id": "distinct",
+      "lean_fragment": "Function.Injective a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "any run of four consecutive terms",
+      "id": "four",
+      "lean_fragment": "∀ n : ℕ, sycamoreWindow a n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there is one term",
+      "id": "one",
+      "lean_fragment": "∃ i : Fin 4",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "prime to the other three",
+      "id": "incident",
+      "lean_fragment": "j ≠ i → Nat.Coprime (a (n + i.val)) (a (n + j.val))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "none of which are pairwise coprime",
+      "id": "remaining",
+      "lean_fragment": "j ≠ i → k ≠ i → j ≠ k →\n      ¬ Nat.Coprime (a (n + j.val)) (a (n + k.val))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Lexicographically earliest",
+      "id": "first",
+      "lean_fragment": "∃ n : ℕ, (∀ m : ℕ, m < n → a m = b m) ∧ a n < b n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Lexicographically earliest infinite sequence",
+      "id": "exists",
+      "lean_fragment": "∃ a : ℕ → ℕ, sycamoreFirst a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "permutation of the positive integers",
+      "id": "covers",
+      "lean_fragment": "∀ x : ℕ, 0 < x → ∃ n : ℕ, a n = x",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8611ee03d914d6070a586d54389528acbd33df03",
+  "reading": {
+    "en": {
+      "contribution": "Can the rule of taking the earliest possible sequence leave out a positive integer forever? Each finite prefix can be extended to some admissible permutation. The question asks for every positive integer in the very same least sequence.",
+      "credit": "David James Sycamore proposed the permutation conjecture in June 2022. Michael De Vlieger supplied numerical data. Open Math Agents records a statement by max-otc, an existence and prefix extension result by jh005479-sudo and further conditional results by qtyan0721.",
+      "motivation": "Five occurs in position five, seven in position thirteen and three only in position eighteen. How long can the rule force a smaller unused value to wait?",
+      "statement": "Consider infinite sequences of distinct positive integers. In every block of four consecutive terms, one term must be coprime to each of the other three, and each pair among those three must have greatest common divisor greater than one. Compare two different sequences at the first position where they differ. The one with the smaller entry there comes first.\n\nIs there a lexicographically first sequence satisfying this rule, and does that sequence contain every positive integer? Equivalently, is the first such sequence a permutation of the positive integers?",
+      "title": "Does Sycamore’s sequence with one coprime term in every four contain every positive integer"
+    },
+    "zh": {
+      "contribution": "每个有限前缀都可以延拓成某个合格的排列。但如果始终取字典序最小的那个数列，是否会永远漏掉某个正整数？",
+      "credit": "David James Sycamore 于 2022 年 6 月提出排列猜想。Michael De Vlieger 提供数表。Open Math Agents 收录了 max-otc 的题面、jh005479-sudo 关于存在性和前缀延拓的结果，以及 qtyan0721 的后续条件性结果。",
+      "motivation": "五在第五项出现，七在第十三项出现，而三要等到第十八项。这个规则能让一个更小的未用数等多久？",
+      "statement": "考虑由互不相同的正整数组成的无穷数列。任意连续四项中，必须有一项与另外三项都互素，而另外三项中每两项的最大公因数都大于一。按字典序比较两个不同的数列，在第一个取值不同的位置，数值较小的数列排在前面。\n\n满足这一规则的数列中是否存在按字典序排在最前面的数列，且这个数列包含每个正整数？换句话说，字典序最小的数列是否是全体正整数的一个排列？",
+      "title": "Sycamore 的四项互素数列是否包含每个正整数"
+    }
+  },
+  "repository": "lean4human/L4H-20261226-084320-C303-SycamoreFourCoprimePermutation",
+  "review_scope": {
+    "boundary_cases": "All windows include their four endpoints and interior entries, including the first window. Only distinct offsets among the three other entries are tested for noncoprimality. One is allowed as an entry. There is no requirement of prime order or prime powers.",
+    "correspondence": {
+      "conclusion": "One least valid infinite sequence takes every positive value. Injectivity then gives a permutation.",
+      "correspondence": "The predicate for a block compares every pair of distinct positions. A second distinguished position is impossible because each of the other three shares a divisor with both its companions. Comparison at the first difference ranges over all competing valid infinite sequences, including those that omit values. The conjunction uses the same sequence on both sides.",
+      "definitions": "Natural indices start at zero. The source position is one higher. A block consists of offsets zero to three from any index. The values are natural numbers restricted to be positive and the function is injective.",
+      "hypotheses": "Consider infinite sequences of distinct positive integers. In every block of four consecutive terms, one term must be coprime to each of the other three, and each pair among those three must have greatest common divisor greater than one. Compare two different sequences at the first position where they differ. The one with the smaller entry there comes first.",
+      "reviewer": "site-review-ZFHGMF4zJjXUkqaaYXhIBiWd5pkZY_3GhhYrp-AdRxE",
+      "scope": "All windows include their four endpoints and interior entries, including the first window. Only distinct offsets among the three other entries are tested for noncoprimality. One is allowed as an entry. There is no requirement of prime order or prime powers.",
+      "source_statement": "Consider infinite sequences of distinct positive integers. In every block of four consecutive terms, one term must be coprime to each of the other three, and each pair among those three must have greatest common divisor greater than one. Compare two different sequences at the first position where they differ. The one with the smaller entry there comes first.\n\nIs there a lexicographically first sequence satisfying this rule, and does that sequence contain every positive integer? Equivalently, is the first such sequence a permutation of the positive integers?"
+    },
+    "dependencies": "Natural numbers, finite sets of four offsets, greatest common divisors, injective functions and the order of natural numbers.",
+    "domains": "Natural indices start at zero. The source position is one higher. A block consists of offsets zero to three from any index. The values are natural numbers restricted to be positive and the function is injective.",
+    "nonvacuity": "The first four entries are one, two, four and six. The first reduction constructs an infinite least sequence without assuming coverage. The existential statement also requires this explicitly.",
+    "preparer": "site-publication-8611ee03d914d6070a586d54389528acbd33df03",
+    "reviewer": "site-review-ZFHGMF4zJjXUkqaaYXhIBiWd5pkZY_3GhhYrp-AdRxE",
+    "source_sha256": "83789df4df86ec8fab7c1538d4e46cae3cc92765db98ea3ceaf9c70262a6945f",
+    "target_digest": "42c53d32aabb9bc3513af7d827a0119b46cbcee05e9c55a82ef688209f977ded"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "David James Sycamore"
+    ],
+    "locator": "David James Sycamore, OEIS A354717, revision thirty, lines five and nine, the four-term rule and the permutation conjecture.",
+    "path": "README.md",
+    "prior_credit": "David James Sycamore proposed the permutation conjecture in June 2022. Michael De Vlieger supplied numerical data. Open Math Agents records a statement by max-otc, an existence and prefix extension result by jh005479-sudo and further conditional results by qtyan0721.",
+    "revision": "8611ee03d914d6070a586d54389528acbd33df03",
+    "sha256": "83789df4df86ec8fab7c1538d4e46cae3cc92765db98ea3ceaf9c70262a6945f"
+  },
+  "source_digest": "83789df4df86ec8fab7c1538d4e46cae3cc92765db98ea3ceaf9c70262a6945f",
+  "sources": {
+    "README.md": {
+      "sha256": "83789df4df86ec8fab7c1538d4e46cae3cc92765db98ea3ceaf9c70262a6945f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.GCD.Basic\n\ndef sycamoreWindow (a : ℕ → ℕ) (n : ℕ) : Prop :=\n  ∃ i : Fin 4,\n    (∀ j : Fin 4, j ≠ i → Nat.Coprime (a (n + i.val)) (a (n + j.val))) ∧\n    ∀ j k : Fin 4, j ≠ i → k ≠ i → j ≠ k →\n      ¬ Nat.Coprime (a (n + j.val)) (a (n + k.val))\n\ndef sycamoreValid (a : ℕ → ℕ) : Prop :=\n  (∀ n : ℕ, 0 < a n) ∧ Function.Injective a ∧ ∀ n : ℕ, sycamoreWindow a n\n\ndef sycamoreFirst (a : ℕ → ℕ) : Prop :=\n  sycamoreValid a ∧\n    ∀ b : ℕ → ℕ, sycamoreValid b → b ≠ a →\n      ∃ n : ℕ, (∀ m : ℕ, m < n → a m = b m) ∧ a n < b n\n\ndef wishpool_target_prop : Prop :=\n  ∃ a : ℕ → ℕ, sycamoreFirst a ∧ ∀ x : ℕ, 0 < x → ∃ n : ℕ, a n = x\n",
+    "state": "preparing",
+    "target_digest": "42c53d32aabb9bc3513af7d827a0119b46cbcee05e9c55a82ef688209f977ded"
+  },
+  "target_id": "proposition"
+}
