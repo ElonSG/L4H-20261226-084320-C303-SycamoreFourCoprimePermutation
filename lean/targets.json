@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261226-084320-C303-SycamoreFourCoprimePermutation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "42c53d32aabb9bc3513af7d827a0119b46cbcee05e9c55a82ef688209f977ded",
+      "source": {
+        "revision": "8611ee03d914d6070a586d54389528acbd33df03",
+        "path": "README.md",
+        "sha256": "83789df4df86ec8fab7c1538d4e46cae3cc92765db98ea3ceaf9c70262a6945f",
+        "authors": [
+          "David James Sycamore"
+        ],
+        "locator": "David James Sycamore, OEIS A354717, revision thirty, lines five and nine, the four-term rule and the permutation conjecture.",
+        "prior_credit": "David James Sycamore proposed the permutation conjecture in June 2022. Michael De Vlieger supplied numerical data. Open Math Agents records a statement by max-otc, an existence and prefix extension result by jh005479-sudo and further conditional results by qtyan0721."
+      },
+      "reading": {
+        "en": {
+          "statement": "Consider infinite sequences of distinct positive integers. In every block of four consecutive terms, one term must be coprime to each of the other three, and each pair among those three must have greatest common divisor greater than one. Compare two different sequences at the first position where they differ. The one with the smaller entry there comes first.\n\nIs there a lexicographically first sequence satisfying this rule, and does that sequence contain every positive integer? Equivalently, is the first such sequence a permutation of the positive integers?",
+          "title": "Does Sycamore’s sequence with one coprime term in every four contain every positive integer",
+          "value": "Can the rule of taking the earliest possible sequence leave out a positive integer forever? Each finite prefix can be extended to some admissible permutation. The question asks for every positive integer in the very same least sequence."
+        },
+        "zh": {
+          "statement": "考虑由互不相同的正整数组成的无穷数列。任意连续四项中，必须有一项与另外三项都互素，而另外三项中每两项的最大公因数都大于一。按字典序比较两个不同的数列，在第一个取值不同的位置，数值较小的数列排在前面。\n\n满足这一规则的数列中是否存在按字典序排在最前面的数列，且这个数列包含每个正整数？换句话说，字典序最小的数列是否是全体正整数的一个排列？",
+          "title": "Sycamore 的四项互素数列是否包含每个正整数",
+          "value": "每个有限前缀都可以延拓成某个合格的排列。但如果始终取字典序最小的那个数列，是否会永远漏掉某个正整数？"
+        }
+      }
+    }
+  }
 }
